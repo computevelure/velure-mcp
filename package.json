@@ -1,0 +1,21 @@
+{
+  "name": "velure-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.25.76",
+    "velure-sdk": "git+https://github.com/computevelure/velure-sdk.git#516f10e68e8f6cd39fe96031b98f6bd4dd3e96b0"
+  },
+  "devDependencies": {
+    "velure-api": "git+https://github.com/computevelure/velure-api.git#289e5a6c3856a8be5944b73ec1727bad76d32c80"
+  }
+}
