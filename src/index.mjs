@@ -3,8 +3,8 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { createClient } from 'velure-sdk';
 
-const client=createClient({baseUrl:process.env.VELURE_API_URL??'http://127.0.0.1:8787',timeoutMs:30000});
-const server=new McpServer({name:'velure-compute',version:'0.1.0'});
+const client=createClient({baseUrl:process.env.VELURE_API_URL??'http://127.0.0.1:8787',timeoutMs:30000,apiToken:process.env.VELURE_API_TOKEN||undefined});
+const server=new McpServer({name:'velure-compute',version:'0.2.0'});
 const input=z.string().max(262144);
 const id=z.string().regex(/^[a-f0-9]{64}$/);
 const artifact=z.object({schema:z.string(),id,task:z.string(),words:z.number().int().nonnegative(),characters:z.number().int().nonnegative(),outputDigest:id});
